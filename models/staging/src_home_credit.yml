@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: home_credit
+    database: credit_risk_db
+    schema: raw_bronze
+    tables:
+      - name: raw_application
+      - name: raw_bureau
+      - name: raw_installments
+      - name: raw_previous_application

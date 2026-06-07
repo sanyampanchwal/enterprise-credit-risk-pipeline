@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_application_risk
+    description: "Central fact table containing all numerical exposure and default KPIs."
+    columns:
+      - name: client_id
+        tests:
+          - unique
+          - not_null
+      - name: is_default
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+  - name: dim_client
+    description: "Demographic dimensions for the borrower."
+    columns:
+      - name: client_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('fact_application_risk')
+              field: client_id
+
+  - name: dim_loan_profile
+    description: "Categorical details regarding the specific loan contract and physical collateral."
+    columns:
+      - name: client_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('fact_application_risk')
+              field: client_id
+
+  - name: dim_external_risk
+    description: "Behavioral risk flags generated from historical and external credit data."
+    columns:
+      - name: client_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('fact_application_risk')
+              field: client_id
+      - name: has_active_external_loans
+        tests:
+          - accepted_values:
+              values: ['Y', 'N']
+      - name: history_of_refusal
+        tests:
+          - accepted_values:
+              values: ['Y', 'N']
