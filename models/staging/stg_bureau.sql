@@ -3,6 +3,9 @@ with raw_data as (
 )
 
 select 
+    --md5(cast(sk_id_bureau as varchar)) as bureau_hash_id
+    {{ dbt_utils.generate_surrogate_key(['sk_id_curr']) }} as client_hash_id,
+    {{ dbt_utils.generate_surrogate_key(['sk_id_bureau']) }} as bureau_hash_id,
     cast(sk_id_curr as integer) as client_id,
     cast(sk_id_bureau as integer) as bureau_id,
     credit_active as credit_status,

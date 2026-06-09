@@ -10,6 +10,7 @@ This repository contains the complete analytical engineering pipeline: from Pyth
 ### 💾 Data Source
 The data utilized for this pipeline is derived from the **Home Credit Default Risk** dataset, representing hundreds of thousands of loan applications alongside millions of rows of external credit bureau history and installment payment logs. 
 
+chunks - $i=1; Get-Content previous_application.csv -ReadCount 1000000 | ForEach-Object { $_ | Out-File "previous_app_part_$i.csv" -Encoding utf8; $i++ }
 ---
 
 ## 🏗️ System Architecture

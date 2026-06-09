@@ -3,6 +3,9 @@ with raw_data as (
 )
 
 select 
+    --md5(cast(sk_id_prev as varchar)) as prev_app_hash_id
+    {{ dbt_utils.generate_surrogate_key(['sk_id_curr']) }} as client_hash_id,
+    {{ dbt_utils.generate_surrogate_key(['sk_id_prev']) }} as prev_app_hash_id,
     cast(sk_id_curr as integer) as client_id,
     cast(sk_id_prev as integer) as previous_app_id,
     name_contract_status as contract_status,

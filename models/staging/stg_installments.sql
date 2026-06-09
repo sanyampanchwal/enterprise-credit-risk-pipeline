@@ -3,6 +3,7 @@ with raw_data as (
 )
 
 select 
+    {{ dbt_utils.generate_surrogate_key(['sk_id_curr', 'sk_id_prev', 'days_instalment']) }} as installment_hash_id,
     cast(sk_id_curr as integer) as client_id,
     cast(sk_id_prev as integer) as previous_app_id,
     cast(days_instalment as float) as days_instalment_due,
@@ -27,5 +28,12 @@ from raw_data
 /*
 1. Source: Ingested raw installment payment logs from Snowflake RAW_BRONZE.
 2. Transformation: Renamed cryptic column names to clear English (e.g., days_instalment to days_instalment_due).
-3. Feature Engineering: Executed row-level calculations to create two brand new analytical columns ('days_late' and 'is_underpaid') by comparing expected vs. actual payment dates and amounts.
+3. Feature Engineering: Executed row-level calculations to create two brand
+ new analytical columns ('days_late' and 'is_underpaid') by comparing expected vs. actual payment dates and amounts.
+*/
+
+
+/*md5(coalesce(cast(sk_id_curr as varchar), '') || '-' || 
+        coalesce(cast(sk_id_prev as varchar), '') || '-' || 
+        coalesce(cast(days_instalment as varchar), '')) as installment_hash_id
 */

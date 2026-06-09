@@ -2,8 +2,8 @@ version: 2
 
 sources:
   - name: home_credit
-    database: credit_risk_db
-    schema: raw_bronze
+    database: CREDIT_RISK_DB 
+    schema: raw_bronze                
     tables:
       - name: raw_application
       - name: raw_bureau

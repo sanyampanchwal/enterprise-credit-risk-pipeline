@@ -3,6 +3,7 @@ with app_data as (
 )
 
 select 
+    
     client_id,
     gender,
     age_years,
