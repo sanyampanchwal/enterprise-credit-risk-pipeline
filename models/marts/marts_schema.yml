@@ -12,7 +12,8 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: [0, 1]
+              arguments:
+                values: [0, 1]
 
   - name: dim_client
     description: "Demographic dimensions for the borrower."
@@ -22,8 +23,9 @@ models:
           - unique
           - not_null
           - relationships:
-              to: ref('fact_application_risk')
-              field: client_id
+              arguments:
+                to: ref('fact_application_risk')
+                field: client_id
 
   - name: dim_loan_profile
     description: "Categorical details regarding the specific loan contract and physical collateral."
@@ -33,8 +35,9 @@ models:
           - unique
           - not_null
           - relationships:
-              to: ref('fact_application_risk')
-              field: client_id
+              arguments:
+                to: ref('fact_application_risk')
+                field: client_id
 
   - name: dim_external_risk
     description: "Behavioral risk flags generated from historical and external credit data."
@@ -44,13 +47,16 @@ models:
           - unique
           - not_null
           - relationships:
-              to: ref('fact_application_risk')
-              field: client_id
+              arguments:
+                to: ref('fact_application_risk')
+                field: client_id
       - name: has_active_external_loans
         tests:
           - accepted_values:
-              values: ['Y', 'N']
+              arguments:
+                values: ['Y', 'N']
       - name: history_of_refusal
         tests:
           - accepted_values:
-              values: ['Y', 'N']
+              arguments:
+                values: ['Y', 'N']
