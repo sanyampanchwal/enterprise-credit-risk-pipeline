@@ -60,3 +60,13 @@ The final Power BI layer translates the engineered Star Schema into actionable C
 
 ### Dashboard Previews
 *(Note: View the `/images` folder for high-resolution captures of the Executive Summary, Unit Economics Matrix, Early Warning System, and Operational Drill-Through pages).*
+
+
+
+
+Get-Content .env | Where-Object { $_ -match '=' } | ForEach-Object {
+    $parts = $_.Split('=', 2)
+    [Environment]::SetEnvironmentVariable($parts[0].Trim(), $parts[1].Trim())
+}
+or
+.\load_env.ps1

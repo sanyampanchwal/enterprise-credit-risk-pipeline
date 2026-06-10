@@ -21,3 +21,11 @@ from raw_data
 3. Selection: Isolated and casted the critical categorical flags (contract_status) and financial amounts needed to flag clients with a history of being rejected.
 --md5(cast(sk_id_prev as varchar)) as prev_app_hash_id
 */
+
+
+{# 
+git checkout -b testttt  
+git add .
+git commit -m "Triggering CI test"
+git push origin test-ci-pipeline 
+#}
