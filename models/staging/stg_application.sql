@@ -1,7 +1,7 @@
 with raw_data as (
     select * from {{ source('home_credit', 'raw_application') }}
 )
--- abcdefgh
+-- checking ci pipeline abcdefgh
 select 
     -- Primary Key & Target
     {{ dbt_utils.generate_surrogate_key(['sk_id_curr']) }} as client_hash_id,
