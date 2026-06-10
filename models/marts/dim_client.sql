@@ -3,7 +3,7 @@ with app_data as (
 )
 
 select 
-    
+    client_hash_id,
     client_id,
     gender,
     age_years,

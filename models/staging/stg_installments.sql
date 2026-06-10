@@ -4,6 +4,8 @@ with raw_data as (
 
 select 
     {{ dbt_utils.generate_surrogate_key(['sk_id_curr', 'sk_id_prev', 'days_instalment']) }} as installment_hash_id,
+    {{ dbt_utils.generate_surrogate_key(['sk_id_curr']) }} as client_hash_id,
+    
     cast(sk_id_curr as integer) as client_id,
     cast(sk_id_prev as integer) as previous_app_id,
     cast(days_instalment as float) as days_instalment_due,

@@ -2,14 +2,15 @@ with staged_bureau as (
     select * from {{ ref('stg_bureau') }}
 )
 
-select 
+select
+    client_hash_id,
     client_id,
     count(bureau_id) as total_bureau_loans,
     sum(case when credit_status = 'Active' then 1 else 0 end) as active_bureau_loans,
     sum(coalesce(total_outside_current_debt, 0)) as total_bureau_debt,
     sum(coalesce(total_outside_amount_overdue, 0)) as total_bureau_overdue
 from staged_bureau
-group by client_id
+group by client_hash_id, client_id
 
 /*
 1. Source: Reads from the cleaned stg_bureau view.

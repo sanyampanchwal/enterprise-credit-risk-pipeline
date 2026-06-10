@@ -1,9 +1,9 @@
 version: 2
 
 models:
-  # ==========================================
+
   # 1. BUREAU AGGREGATED
-  # ==========================================
+
   - name: int_bureau_aggregated
     description: "External credit history aggregated to one row per client."
     columns:
@@ -27,9 +27,8 @@ models:
         tests:
           - not_null
 
-  # ==========================================
+
   # 2. INSTALLMENTS AGGREGATED
-  # ==========================================
   - name: int_installments_aggregated
     description: "Repayment behavioral flags aggregated to one row per client."
     columns:
@@ -53,9 +52,9 @@ models:
         tests:
           - not_null
 
-  # ==========================================
+
   # 3. PREVIOUS APPS AGGREGATED
-  # ==========================================
+
   - name: int_previous_apps_aggregated
     description: "Internal historical application counts aggregated to one row per client."
     columns:

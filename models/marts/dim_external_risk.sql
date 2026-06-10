@@ -1,9 +1,10 @@
-with app_data as (select client_id from {{ ref('stg_application') }}),
+with app_data as (select client_hash_id, client_id from {{ ref('stg_application') }}),
      bureau as (select * from {{ ref('int_bureau_aggregated') }}),
      prev as (select * from {{ ref('int_previous_apps_aggregated') }}),
      inst as (select * from {{ ref('int_installments_aggregated') }})
 
-select 
+select
+    app_data.client_hash_id,
     app_data.client_id,
     
     case when bureau.active_bureau_loans > 0 then 'Y' else 'N' end as has_active_external_loans,

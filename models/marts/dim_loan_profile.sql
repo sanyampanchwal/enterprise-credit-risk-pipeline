@@ -2,7 +2,8 @@ with app_data as (
     select * from {{ ref('stg_application') }}
 )
 
-select 
+select
+    client_hash_id,
     client_id,
     contract_type,
     owns_car,

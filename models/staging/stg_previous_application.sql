@@ -3,7 +3,7 @@ with raw_data as (
 )
 
 select 
-    --md5(cast(sk_id_prev as varchar)) as prev_app_hash_id
+    
     {{ dbt_utils.generate_surrogate_key(['sk_id_curr']) }} as client_hash_id,
     {{ dbt_utils.generate_surrogate_key(['sk_id_prev']) }} as prev_app_hash_id,
     cast(sk_id_curr as integer) as client_id,
@@ -19,4 +19,5 @@ from raw_data
 1. Source: Extracted historical internal loan applications from Snowflake RAW_BRONZE.
 2. Standardization: Standardized key column names (client_id, previous_app_id) to link correctly with the central application table.
 3. Selection: Isolated and casted the critical categorical flags (contract_status) and financial amounts needed to flag clients with a history of being rejected.
+--md5(cast(sk_id_prev as varchar)) as prev_app_hash_id
 */

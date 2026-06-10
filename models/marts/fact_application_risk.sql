@@ -4,6 +4,7 @@ with app_data as (select * from {{ ref('stg_application') }}),
      inst as (select * from {{ ref('int_installments_aggregated') }})
 
 select 
+    app_data.client_hash_id,
     app_data.client_id,
     app_data.is_default,
     app_data.total_income,

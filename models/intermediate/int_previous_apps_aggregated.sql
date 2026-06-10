@@ -3,12 +3,13 @@ with staged_prev_apps as (
 )
 
 select 
+    client_hash_id,
     client_id,
     count(previous_app_id) as total_previous_apps,
     sum(case when contract_status = 'Approved' then 1 else 0 end) as total_previous_approvals,
     sum(case when contract_status = 'Refused' then 1 else 0 end) as total_previous_refusals
 from staged_prev_apps
-group by client_id
+group by client_hash_id, client_id
 
 /*
 1. Source: Reads from the cleaned stg_previous_application view.

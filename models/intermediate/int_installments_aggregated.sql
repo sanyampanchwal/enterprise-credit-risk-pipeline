@@ -3,12 +3,13 @@ with staged_installments as (
 )
 
 select 
+    client_hash_id,
     client_id,
     max(days_late) as max_days_late,
     sum(case when days_late > 0 then 1 else 0 end) as total_late_payments,
     sum(is_underpaid) as total_underpayments
 from staged_installments
-group by client_id
+group by client_hash_id, client_id
 
 /*
 1. Source: Reads from the cleaned stg_installments view.
